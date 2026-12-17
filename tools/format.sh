@@ -25,7 +25,7 @@ if [[ "${1:-}" == "--changed" ]]; then
     while IFS= read -r file; do
         files+=("$file")
     done < <(
-        { git diff --name-only --diff-filter=d "$base" -- '*.cs'
+        { git diff --name-only --relative --diff-filter=d "$base" -- '*.cs'
           git ls-files --others --exclude-standard -- '*.cs'; } | sort -u)
     if [[ ${#files[@]} -eq 0 ]]; then
         echo "No changed .cs files."
