@@ -5,9 +5,10 @@ needs a stack per worktree first (`worktree-stacks.md`).
 
 ## The problem
 
-The user tests every pull request on their own computer before it merges. Another agent usually
-wrote it, often on another computer. Running the branch on a fresh database hides the one thing
-that breaks in production: migrations that fail on existing data.
+The user wants to try a pull request on their own computer before it merges, whoever wrote it:
+an agent in another worktree, an agent on another computer, or a person. Running the branch on a
+fresh database hides the one thing that breaks in production: migrations that fail on existing
+data.
 
 ## The shape that works
 
