@@ -1,5 +1,9 @@
 # CLAUDE.md
 
+`ADOPT.md` is for agents that bring this setup into other projects, and `agents/` holds the
+templates they copy. Neither is an instruction for working in this repo. When you change a file
+`ADOPT.md` names, check that `ADOPT.md` still matches it.
+
 ## Commands
 
 ```bash
