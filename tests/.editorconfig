@@ -3,6 +3,11 @@
 # CA1707: Identifiers should not contain underscores - underscores are idiomatic for test method names.
 dotnet_diagnostic.CA1707.severity = none
 
+# CA2000: Dispose objects before losing scope
+# Off in tests: a test that leaks a disposable leaks it until the test process ends, and the
+# rule's value tracking costs more analyzer time in test projects than in src/.
+dotnet_diagnostic.CA2000.severity = none
+
 # TypeRules: test-helper entities (TestAggregate & co.) set their state directly.
 typerules.entities.max_setter_accessibility = internal
 typerules.entities.require_readonly_collections = false
