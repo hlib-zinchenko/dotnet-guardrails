@@ -1,0 +1,12 @@
+<Project>
+  <!--
+    No third-party telemetry. xunit.v3 depends on the test platform's telemetry extension, which
+    sends through Application Insights; these direct references keep both out of the build. When
+    an xunit.v3 upgrade asks for a newer version, restore reports a downgrade: raise the version
+    in Directory.Packages.props.
+  -->
+  <ItemGroup>
+    <PackageReference Include="Microsoft.ApplicationInsights" ExcludeAssets="all" PrivateAssets="all" />
+    <PackageReference Include="Microsoft.Testing.Extensions.Telemetry" ExcludeAssets="all" PrivateAssets="all" />
+  </ItemGroup>
+</Project>

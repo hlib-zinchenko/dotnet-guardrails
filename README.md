@@ -12,6 +12,7 @@ This isn't a one-off config. It's the setup I've carried from project to project
 - **2024.** Added nullable reference types and treated warnings as errors, so the compiler said no instead of a reviewer.
 - **2024-2025.** Reworked the setup together with another developer, on a larger codebase.
 - **2026, my startup.** Shaping it now for a codebase where AI agents write most of the code: banned APIs, my own [TypeRules](https://github.com/hlib-zinchenko/Hlibz.TypeRules.Analyzers) and [ModelRules](https://github.com/hlib-zinchenko/Hlibz.EntityFrameworkCore.ModelRules), and a `CLAUDE.md` with the same rules for the agent.
+- **Late 2026.** Dropped SonarAnalyzer: its source-available license doesn't fit a permissive-only dependency policy. Roslynator and Meziantou took over its ground, with every rule they share with another analyzer turned off and the reason written next to it. Rules that cost build time and caught nothing went too.
 
 It will keep changing. When a rule stops earning its place or a new one starts to, this repo changes first.
 
@@ -25,8 +26,9 @@ Code review is for architecture, logic and organization: does this belong here, 
 |---|---|
 | `Directory.Build.props` | .NET 11, nullable, `AnalysisMode=All`, `TreatWarningsAsErrors`, analyzer packages for every project |
 | `Directory.Packages.props` | Central package versions (analyzers + xUnit v3) |
-| `.editorconfig` | Formatting, naming, explicit types (no `var`), StyleCop + Sonar + CA tuning, xUnit rules, and the `typerules.*` rule sets |
+| `.editorconfig` | Formatting, naming, explicit types (no `var`), StyleCop + Roslynator + Meziantou + CA tuning (every rule that's off says why), xUnit rules, and the `typerules.*` rule sets |
 | `tests/.editorconfig` | Relaxations for test code (underscored names, helper entities) |
+| `tests/Directory.Build.targets` | Keeps the telemetry that xunit.v3 pulls in (Application Insights) out of the build |
 | `BannedSymbols.txt` | `DateTime.Now`/`UtcNow` etc. banned in favour of an injected clock |
 | `.gitattributes`, `global.json` | LF everywhere; the .NET 11 SDK; xUnit v3 on Microsoft Testing Platform |
 | `Sample.slnx.DotSettings` | Rider's wrap rules (team-shared layer), so the IDE and the command line wrap the same way |
@@ -35,7 +37,8 @@ Code review is for architecture, logic and organization: does this belong here, 
 | `src/Sample.Core`, `tests/Sample.Core.Tests` | A tiny kernel (`Entity<TId>`, `IEntityId`, `IClock`) so every rule has something to bite on |
 
 Analyzers: [StyleCop](https://github.com/DotNetAnalyzers/StyleCopAnalyzers),
-[SonarAnalyzer](https://github.com/SonarSource/sonar-dotnet),
+[Roslynator](https://github.com/dotnet/roslynator),
+[Meziantou.Analyzer](https://github.com/meziantou/Meziantou.Analyzer),
 [Nullable.Extended.Analyzer](https://github.com/Kampfkarren/Nullable.Extended.Analyzer) (every `!` needs a `// !` reason),
 [BannedApiAnalyzers](https://github.com/dotnet/roslyn-analyzers),
 [Hlibz.TypeRules.Analyzers](https://github.com/hlib-zinchenko/Hlibz.TypeRules.Analyzers).
@@ -67,7 +70,7 @@ those (a local variable, an `if`/`else`) rather than wrapping by hand.
 ## Adopting it in an existing repo
 
 1. Copy `Directory.Build.props`, `Directory.Packages.props` (merge versions), `.editorconfig`,
-   `tests/.editorconfig`, `BannedSymbols.txt`, `.gitattributes`, `global.json`,
+   `tests/.editorconfig`, `tests/Directory.Build.targets`, `BannedSymbols.txt`, `.gitattributes`, `global.json`,
    `.config/dotnet-tools.json` (merge tools) and `tools/format.sh`.
 2. Copy `Sample.slnx.DotSettings` as `<YourSolution>.slnx.DotSettings` (or `.sln.DotSettings`) -
    Rider only reads the file named after the solution.
