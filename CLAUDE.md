@@ -53,6 +53,11 @@ One test project per source project under `tests/`, named `Subject_WithCondition
   - **Stop and ask first:** anything else, including LGPL, MPL, GPL, AGPL, EPL, SSPL, BUSL,
     source-available licenses, proprietary or unknown. This holds for build-only and dev
     dependencies too.
+  - **Accepted exception:** `JetBrains.ReSharper.GlobalTools` (the formatter in `tools/format.sh`)
+    is free but proprietary, under JetBrains' "License Agreement for ReSharper Command Line
+    Tools". It runs only on developer machines and in CI, and is never shipped or redistributed.
+    An upgrade binds you to the terms JetBrains publishes on that day (section 7b), so read them
+    again before you bump its version in `.config/dotnet-tools.json`.
 - No third-party telemetry in the tooling: a tool or package must not send data out without
   consent. Switch it off for any that has it (`tests/Directory.Build.targets` does this for
   xunit.v3; set `DOTNET_CLI_TELEMETRY_OPTOUT=1` in CI and Dockerfiles).

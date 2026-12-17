@@ -121,8 +121,12 @@ fix.
   `Sample.slnx.DotSettings`.
 - **Adapt:** rename the DotSettings file after the project's solution
   (`<Solution>.slnx.DotSettings` or `.sln.DotSettings`); Rider reads only that name.
-- **Tell the user:** the formatter (`JetBrains.ReSharper.GlobalTools`) is free, under JetBrains'
-  own license, not an open-source one.
+- **Tell the user, and take the module only on their yes:** the formatter
+  (`JetBrains.ReSharper.GlobalTools`) is free but proprietary, under JetBrains' "License Agreement
+  for ReSharper Command Line Tools". It may be used commercially, but not redistributed or
+  modified. Each upgrade binds the user to the terms of that day (section 7b), and section 12 lets
+  JetBrains name the user's company as a customer in its marketing. The project's agent rules
+  then carry the "Accepted exception" line from `CLAUDE.md`, "Dependencies".
 
 ### Type rules
 
